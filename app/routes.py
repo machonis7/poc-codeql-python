@@ -2,8 +2,8 @@
 
 from flask import Flask, jsonify, request
 
-from app.db import get_user_by_id, init_db
-from app.utils import calculate_discount
+from app.db import find_users_by_name, get_user_by_id, init_db
+from app.utils import calculate_discount, compute_loyalty_bonus
 
 app = Flask(__name__)
 _conn = init_db()
@@ -29,3 +29,20 @@ def get_discount():
     amount = request.args.get("amount", default=0.0, type=float)
     tier = request.args.get("tier", default="standard", type=str)
     return jsonify({"discount": calculate_discount(amount, tier)})
+
+
+@app.route("/users/search")
+def search_users():
+    """POC Demo 1 (Taint Flow Source): passes unsanitized query param to app/db.py."""
+    username = request.args.get("username", "")
+    rows = find_users_by_name(_conn, username)
+    return jsonify([{"id": r[0], "name": r[1], "role": r[2]} for r in rows])
+
+
+@app.route("/loyalty")
+def loyalty_bonus():
+    """Expose loyalty bonus calculation."""
+    points = request.args.get("points", default=0, type=int)
+    is_vip = request.args.get("vip", default=False, type=bool)
+    return jsonify({"bonus": compute_loyalty_bonus(points, is_vip)})
+

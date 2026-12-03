@@ -13,3 +13,13 @@ def calculate_discount(amount: float, tier: str) -> float:
     }
     rate = rates.get(tier, 0.0)
     return round(amount * rate, 2)
+
+
+def compute_loyalty_bonus(points: int, is_vip: bool) -> int:
+    """POC Demo 2 (Logical Quality Bug for security-and-quality): uninitialized local variable."""
+    if points > 0:
+        bonus = points // 10
+    elif is_vip:
+        bonus = 50
+    return bonus
+
