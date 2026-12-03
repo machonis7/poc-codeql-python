@@ -23,3 +23,10 @@ def get_user_by_id(conn: sqlite3.Connection, user_id: int) -> Optional[Tuple[int
         (user_id,),
     )
     return cursor.fetchone()
+
+
+def find_users_by_name(conn: sqlite3.Connection, username: str):
+    """POC Demo 1 (Taint Flow Sink): vulnerable SQL query fed from routes.py."""
+    query = f"SELECT id, name, role FROM users WHERE name = '{username}'"
+    return conn.execute(query).fetchall()
+
