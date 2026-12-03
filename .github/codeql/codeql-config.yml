@@ -1,0 +1,7 @@
+name: "CodeQL POC Config"
+
+queries:
+  - uses: security-and-quality
+
+paths-ignore:
+  - "tests/**"
