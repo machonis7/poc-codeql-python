@@ -1,9 +1,9 @@
 # POC: GitHub CodeQL (Python)
 
-Демонстрационный репозиторий для сравнения нативного статического анализа **GitHub Code Scanning + CodeQL** (Advanced Setup, пакет правил `security-and-quality`) с **SonarQube**.
+Demo repository comparing native **GitHub Code Scanning + CodeQL** (Advanced Setup, `security-and-quality` query suite) with **SonarQube**.
 
-## Конфигурация
+## Configuration
 
-- `.github/codeql/codeql-config.yml` — пресет `security-and-quality` и исключение тестов (`paths-ignore: ["tests/**"]`).
-- `.github/workflows/codeql-poc.yml` — запуск CodeQL на `push` и `pull_request` в ветку `main`.
-- Branch Ruleset на `main` — блокирует merge PR при наличии CodeQL Security alerts (`High`/`Critical`) или `Errors`.
+- `.github/codeql/codeql-config.yml` — `security-and-quality` query suite and `paths-ignore: ["tests/**"]`.
+- `.github/workflows/codeql-poc.yml` — runs CodeQL on `push` and `pull_request` targeting `main`.
+- Branch Ruleset on `main` — blocks PR merge on CodeQL Security alerts (`High`/`Critical`) or `Errors`.
