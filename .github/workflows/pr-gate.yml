@@ -1,0 +1,70 @@
+name: Static Analysis Gate
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  static-analysis:
+    name: Unified Static Scanner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Unified Static Scanner
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          docker run --rm \
+            -e BASE_REF \
+            -e GITHUB_BASE_REF \
+            -e GITHUB_WORKSPACE=/workspace \
+            -v "${{ github.workspace }}:/workspace" \
+            -w /workspace \
+            ghcr.io/machonis7/unified-static-scanner:latest
+
+      - name: Upload Ruff SARIF
+        if: always() && hashFiles('sarif-reports/ruff.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-reports/ruff.sarif
+          category: ruff
+
+      - name: Upload Bandit SARIF
+        if: always() && hashFiles('sarif-reports/bandit.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-reports/bandit.sarif
+          category: bandit
+
+      - name: Upload ShellCheck SARIF
+        if: always() && hashFiles('sarif-reports/shellcheck.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-reports/shellcheck.sarif
+          category: shellcheck
+
+      - name: Upload Gitleaks SARIF
+        if: always() && hashFiles('sarif-reports/gitleaks.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-reports/gitleaks.sarif
+          category: gitleaks
+
+      - name: Upload jscpd SARIF
+        if: always() && hashFiles('sarif-reports/jscpd-report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-reports/jscpd-report.sarif
+          category: jscpd

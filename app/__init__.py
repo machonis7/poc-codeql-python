@@ -1,1 +1,1 @@
-"""User directory service package."""
+"""Order event handler package."""
