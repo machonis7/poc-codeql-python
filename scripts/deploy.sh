@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ENVIRONMENT="${1:-staging}"
-echo "Preparing deployment check for environment: ${ENVIRONMENT}"
-python3 -m unittest discover -s tests -v
+# Intentional ShellCheck defects (SC2155, SC2034, SC2154, SC2046)
+export RELEASE_TAG=$(date +%Y%m%d)
+UNUSED_ENV="prod"
+
+echo "Deploying build to ${MISSING_CLUSTER_URL}"
+for pkg in $(ls /tmp); do
+  echo "${pkg}"
+done
