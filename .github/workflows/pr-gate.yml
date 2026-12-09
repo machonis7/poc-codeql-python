@@ -9,10 +9,7 @@ permissions:
   contents: read
   pull-requests: write
   checks: write
-  security-events: write   # only for upload-code-scanning (public repo)
 
 jobs:
   static-analysis:
     uses: machonis7/static-analysis-scanner/.github/workflows/scan.yml@v1
-    with:
-      upload-code-scanning: true
